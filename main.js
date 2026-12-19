@@ -86,6 +86,12 @@ sysDark.addEventListener('change', applyScheme);
 addEventListener('storage', e => { if (e.key === 'theme' || e.key === null) applyScheme(); });
 applyScheme();
 
+// logo band: pause / play control for the scrolling logos
+(() => {
+  const band = $('.logos'), btn = $('#band-pause'); if (!band || !btn) return;
+  btn.onclick = () => { const paused = band.classList.toggle('paused'); btn.textContent = paused ? 'Play' : 'Pause'; };
+})();
+
 // hero background: a few trajectories of a controlled system that stay inside a (wobbly) viability set.
 // Drawn like pencil lines, slowly, so it reads as a sketch and not as a screensaver.
 (() => {
